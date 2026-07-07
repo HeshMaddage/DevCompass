@@ -14,6 +14,7 @@ services:
       - N8N_SECURE_COOKIE=false
       - TZ=Asia/Colombo
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - YOUTUBE_API_KEY=${YOUTUBE_API_KEY}
 
     volumes:
       - ./docker/n8n:/home/node/.n8n
