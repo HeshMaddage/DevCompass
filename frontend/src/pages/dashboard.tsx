@@ -2,9 +2,17 @@ import mockData from '../mock/sampleResponse.json'
 import { RoadmapResponse } from '../types'
 import SummaryCard from '../components/roadmap/summaryCard'
 import Tabs from '../components/ui/Tabs'
+import LearningRoadmap from '../components/roadmap/LearningRoadmap'
 
-
-const TAB_NAMES = ['Overview', 'Roadmap', 'Timeline']
+const TAB_NAMES = [
+    'Overview',
+    'Official',
+    'GitHub',
+    'YouTube',
+    'Research Papers',
+    'Projects',
+    'Skill Gap',
+]
 
 function Dashboard() {
     const data = mockData as RoadmapResponse
@@ -15,11 +23,17 @@ function Dashboard() {
                 <SummaryCard data={data} />
 
                 <Tabs tabs={TAB_NAMES}>
-                    {(activeTab) => (
-                        <div className="text-slate-400 text-sm">
-                            {activeTab} content — placeholder, real component comes in a later task.
-                        </div>
-                    )}
+                    {(activeTab) => {
+                        if (activeTab === 'Overview') {
+                            return <LearningRoadmap stages={data.learning_path} />
+                        }
+
+                        return (
+                            <div className="text-slate-400 text-sm">
+                                {activeTab} content — placeholder, real component comes in a later task.
+                            </div>
+                        )
+                    }}
                 </Tabs>
             </div>
         </div>
