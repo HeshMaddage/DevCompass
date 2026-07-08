@@ -1,10 +1,15 @@
+import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import Home from './pages/home'
+import Dashboard from './pages/dashboard'
+
 function App() {
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-950">
-            <h1 className="text-4xl font-bold text-white">
-                DevCompass AI
-            </h1>
-        </div>
+        <BrowserRouter>
+            <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/dashboard" element={<Dashboard />} />
+            </Routes>
+        </BrowserRouter>
     )
 }
 
