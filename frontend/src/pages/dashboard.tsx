@@ -1,7 +1,27 @@
+import mockData from '../mock/sampleResponse.json'
+import { RoadmapResponse } from '../types'
+import SummaryCard from '../components/roadmap/summaryCard'
+import Tabs from '../components/ui/Tabs'
+
+
+const TAB_NAMES = ['Overview', 'Roadmap', 'Timeline']
+
 function Dashboard() {
+    const data = mockData as RoadmapResponse
+
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-950">
-            <h1 className="text-4xl font-bold text-white">Dashboard Page</h1>
+        <div className="min-h-screen bg-slate-950 px-4 py-10">
+            <div className="max-w-4xl mx-auto flex flex-col gap-8">
+                <SummaryCard data={data} />
+
+                <Tabs tabs={TAB_NAMES}>
+                    {(activeTab) => (
+                        <div className="text-slate-400 text-sm">
+                            {activeTab} content — placeholder, real component comes in a later task.
+                        </div>
+                    )}
+                </Tabs>
+            </div>
         </div>
     )
 }
