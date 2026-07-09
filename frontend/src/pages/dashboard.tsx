@@ -4,6 +4,8 @@ import SummaryCard from '../components/roadmap/SummaryCard'
 import Tabs from '../components/ui/Tabs'
 import LearningRoadmap from '../components/roadmap/LearningRoadmap'
 import ResourceList from '../components/roadmap/ResourceList'
+import ProjectCards from '../components/roadmap/ProjectCards'
+import SkillGapPanel from '../components/roadmap/SkillGapPanel'
 
 const TAB_NAMES = [
     'Overview',
@@ -36,6 +38,19 @@ function Dashboard() {
                             return <LearningRoadmap stages={data.learning_path} />
                         }
 
+                        if (activeTab === 'Projects') {
+                            return <ProjectCards projects={data.projects} />
+                        }
+
+                        if (activeTab === 'Skill Gap') {
+                            return (
+                                <SkillGapPanel
+                                    skillGap={data.skill_gap}
+                                    overallReadiness={data.overall_readiness}
+                                    preparationTips={data.preparation_tips}
+                                />
+                            )
+                        }
                         const resourceType = RESOURCE_TAB_TYPES[activeTab]
                         if (resourceType) {
                             return (
