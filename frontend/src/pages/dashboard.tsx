@@ -72,7 +72,7 @@ function Dashboard() {
                         if (resourceType) {
                             return (
                                 <ResourceList
-                                    resources={data.recommended_resources}
+                                    resources={data.all_resources}
                                     filterType={resourceType}
                                 />
                             )

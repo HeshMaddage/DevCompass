@@ -3,12 +3,6 @@ import { RoadmapResponse, Project, SkillGapItem } from '../types'
 
 const WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL as string
 
-/**
- * Raw n8n output wraps the result in an array and stores `projects` and
- * `skill_gap_analysis` as keyed objects (e.g. { Beginner: {...}, Intermediate: {...} })
- * instead of arrays. This converts that raw shape into the RoadmapResponse
- * type used by every component in the app.
- */
 function normalizeRoadmap(raw: unknown): RoadmapResponse {
     const data = (Array.isArray(raw) ? raw[0] : raw) as Record<string, any>
 
@@ -28,6 +22,7 @@ function normalizeRoadmap(raw: unknown): RoadmapResponse {
         prerequisites: data.prerequisites,
         learning_path: data.learning_path,
         recommended_resources: data.recommended_resources,
+        all_resources: data.all_resources ?? [],
         learning_tips: data.learning_tips,
         projects,
         skill_gap,
