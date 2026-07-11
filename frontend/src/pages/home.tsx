@@ -1,6 +1,9 @@
 import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import SearchBar from '../components/home/SearchBar'
 import TopicChips from '../components/home/TopicChips'
+import LoadingOverlay from '../components/home/LoadingOverlay'
+import { fetchRoadmap, RoadmapFetchError } from '../services/api'
 
 const SUGGESTED_TOPICS = [
     'LangGraph',
@@ -16,11 +19,29 @@ const SUGGESTED_TOPICS = [
 
 function Home() {
     const [query, setQuery] = useState('')
+    const [loading, setLoading] = useState(false)
+    const [error, setError] = useState<string | null>(null)
+    const navigate = useNavigate()
 
-    const handleSubmit = () => {
-        // Task 9 wires this to the real n8n webhook call + navigation to /dashboard.
-        console.log('Searching for:', query)
+    const handleSubmit = async () => {
+        setError(null)
+        setLoading(true)
+        try {
+            const roadmap = await fetchRoadmap(query.trim())
+            navigate('/dashboard', { state: { roadmap } })
+        } catch (err) {
+            const message =
+                err instanceof RoadmapFetchError ? err.message : 'Something went wrong. Please try again.'
+            setError(message)
+        } finally {
+            setLoading(false)
+        }
     }
+
+    if (loading) {
+        return <LoadingOverlay />
+    }
+
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 px-4">
@@ -32,6 +53,11 @@ function Home() {
             </div>
 
             <TopicChips topics={SUGGESTED_TOPICS} onSelect={setQuery} />
+
+            {error && (
+                <p className="text-red-400 text-sm mt-6 text-center max-w-md">{error}</p>
+            )}
+
         </div>
     )
 }
