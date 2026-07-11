@@ -10,6 +10,8 @@ services:
     environment:
       - N8N_HOST=${N8N_HOST}
       - N8N_PORT=5678
+      - N8N_DEFAULT_CORS=true
+      - N8N_CORS_ALLOW_ORIGIN=http://localhost:5174
       - N8N_PROTOCOL=http
       - N8N_SECURE_COOKIE=false
       - TZ=Asia/Colombo
