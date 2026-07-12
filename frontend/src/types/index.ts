@@ -76,3 +76,8 @@ export interface RoadmapResponse {
   overall_readiness: string;
   preparation_tips: string[];
 }
+
+export interface ChatMessage {
+  role: 'user' | 'assistant'
+  content: string
+}

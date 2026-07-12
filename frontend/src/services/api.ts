@@ -6,12 +6,11 @@ const WEBHOOK_URL = import.meta.env.VITE_N8N_WEBHOOK_URL as string
 function normalizeRoadmap(raw: unknown): RoadmapResponse {
     const data = (Array.isArray(raw) ? raw[0] : raw) as Record<string, any>
 
-    const projects: Project[] = Object.entries(data.projects).map(
+    const projects: Project[] = Object.entries(data.projects || {}).map(
         ([level, p]: [string, any]) => ({ level: level as Project['level'], ...p })
     )
 
-    const { overall_readiness, preparation_tips, ...skillEntries } = data.skill_gap_analysis
-    const skill_gap: SkillGapItem[] = Object.entries(skillEntries).map(
+    const skill_gap: SkillGapItem[] = Object.entries(data.skill_gap_analysis || {}).map(
         ([skill_name, s]: [string, any]) => ({ skill_name, ...s })
     )
 
@@ -19,15 +18,15 @@ function normalizeRoadmap(raw: unknown): RoadmapResponse {
         topic: data.topic,
         difficulty: data.difficulty,
         total_learning_time: data.total_learning_time,
-        prerequisites: data.prerequisites,
-        learning_path: data.learning_path,
-        recommended_resources: data.recommended_resources,
-        all_resources: data.all_resources ?? [],
-        learning_tips: data.learning_tips,
+        prerequisites: data.prerequisites || [],
+        learning_path: data.learning_path || [],
+        recommended_resources: data.recommended_resources || [],
+        all_resources: data.all_resources || [],
+        learning_tips: data.learning_tips || [],
         projects,
         skill_gap,
-        overall_readiness,
-        preparation_tips,
+        overall_readiness: data.overall_readiness || '',
+        preparation_tips: data.preparation_tips || [],
     }
 }
 

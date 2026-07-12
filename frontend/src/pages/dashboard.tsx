@@ -7,6 +7,7 @@ import LearningRoadmap from '../components/roadmap/LearningRoadmap'
 import ResourceList from '../components/roadmap/ResourceList'
 import ProjectCards from '../components/roadmap/ProjectCards'
 import SkillGapPanel from '../components/roadmap/SkillGapPanel'
+import ChatWidget from '../components/chat/ChatWidget'
 
 const TAB_NAMES = [
     'Overview',
@@ -82,6 +83,7 @@ function Dashboard() {
                     }}
                 </Tabs>
             </div>
+            <ChatWidget roadmap={data} />
         </div>
     )
 }
