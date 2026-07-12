@@ -10,7 +10,7 @@ function SkillGapPanel({ skillGap, overallReadiness, preparationTips }: SkillGap
     return (
         <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-4">
-                {skillGap.map((skill) => (
+                {(skillGap || []).map((skill) => (
                     <div
                         key={skill.skill_name}
                         className="rounded-xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-2"
@@ -45,7 +45,7 @@ function SkillGapPanel({ skillGap, overallReadiness, preparationTips }: SkillGap
             <div>
                 <p className="text-sm font-medium text-slate-300 mb-2">Preparation Tips</p>
                 <ul className="flex flex-col gap-2">
-                    {preparationTips.map((tip, i) => (
+                    {(preparationTips || []).map((tip, i) => (
                         <li key={i} className="text-sm text-slate-400 flex gap-2">
                             <span className="text-slate-600">✓</span>
                             {tip}
