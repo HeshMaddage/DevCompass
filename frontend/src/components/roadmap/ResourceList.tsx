@@ -27,7 +27,7 @@ function ResourceList({ resources, filterType }: ResourceListProps) {
 
     if (filtered.length === 0) {
         return (
-            <p className="text-sm text-slate-500 italic">
+            <p className="text-sm text-text-muted italic">
                 {EMPTY_MESSAGES[filterType]}
             </p>
         )
@@ -38,18 +38,19 @@ function ResourceList({ resources, filterType }: ResourceListProps) {
             {filtered.map((resource) => (
                 <div
                     key={resource.url}
-                    className="rounded-xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-3"
+                    className="rounded-xl border border-border-subtle bg-bg-surface p-5 flex flex-col gap-3
+                               hover:-translate-y-0.5 hover:shadow-md hover:shadow-accent/10 transition-all duration-200"
                 >
                     <div className="flex items-start justify-between gap-4">
-                        <h3 className="text-white font-medium">{resource.title}</h3>
+                        <h3 className="text-text-primary font-semibold">{resource.title}</h3>
                         <ResourceTypeBadge type={resource.resource_type} />
                     </div>
 
                     {resource.description && (
-                        <p className="text-sm text-slate-400 line-clamp-3">{resource.description}</p>
+                        <p className="text-sm text-text-muted line-clamp-3">{resource.description}</p>
                     )}
 
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-text-muted">
                         {resource.metadata?.language && <span>{resource.metadata.language}</span>}
                         {formatStars(resource.metadata?.stars) && (
                             <span>{formatStars(resource.metadata?.stars)}</span>
@@ -64,8 +65,8 @@ function ResourceList({ resources, filterType }: ResourceListProps) {
                         href={resource.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="self-start px-4 py-1.5 rounded-lg bg-white text-slate-950 text-sm
-                       font-medium hover:bg-slate-200 transition-colors"
+                        className="self-start px-4 py-1.5 rounded-lg bg-accent text-white text-sm
+                       font-semibold hover:bg-accent/90 transition-colors"
                     >
                         Open
                     </a>

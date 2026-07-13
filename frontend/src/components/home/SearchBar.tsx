@@ -21,14 +21,14 @@ function SearchBar({ value, onChange, onSubmit }: SearchBarProps) {
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder="Enter an AI technology, e.g. LangGraph"
-                className="flex-1 px-5 py-3 rounded-xl bg-slate-900 border border-slate-700
-                   text-white placeholder-slate-500 focus:outline-none
-                   focus:border-slate-400 transition-colors"
+                className="flex-1 px-5 py-3 rounded-xl bg-bg-surface border border-border-subtle
+                   text-text-primary placeholder-text-muted/60 focus:outline-none
+                   focus:border-accent transition-colors"
             />
             <button
                 type="submit"
-                className="px-6 py-3 rounded-xl bg-white text-slate-950 font-semibold
-                   hover:bg-slate-200 transition-colors"
+                className="px-6 py-3 rounded-xl bg-accent text-white font-bold
+                   hover:bg-accent/90 transition-colors"
             >
                 Search
             </button>

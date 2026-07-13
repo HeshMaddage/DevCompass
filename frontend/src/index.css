@@ -1,1 +1,11 @@
 @import "tailwindcss";
+
+@theme {
+  --color-bg-base: #F8F9FA;      /* main app background, replaces bg-slate-950 */
+  --color-bg-surface: #E7EAEE;   /* card backgrounds, replaces bg-slate-900 */
+  --color-text-primary: #27283C; /* main text color, replaces text-white */
+  --color-text-muted: #6B7280;   /* secondary/muted text */
+  --color-border-subtle: #D5D9E0; /* card borders */
+  --color-accent: #EC8A2C;       /* primary accent */
+  --color-accent-dark: #27283C;  /* deliberately-dark contrast section background (Navbar) */
+}

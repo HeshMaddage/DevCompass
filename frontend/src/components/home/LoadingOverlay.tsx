@@ -20,10 +20,10 @@ function LoadingOverlay() {
     }, [])
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 px-4">
-            <div className="w-10 h-10 border-2 border-slate-700 border-t-white rounded-full animate-spin" />
-            <p className="text-slate-400 mt-6 text-sm">{MESSAGES[index]}</p>
-            <p className="text-slate-600 mt-2 text-xs">This can take up to 30 seconds.</p>
+        <div className="min-h-screen flex flex-col items-center justify-center bg-bg-base px-4">
+            <div className="w-10 h-10 border-2 border-border-subtle border-t-accent rounded-full animate-spin" />
+            <p className="text-text-primary mt-6 text-sm font-semibold">{MESSAGES[index]}</p>
+            <p className="text-text-muted mt-2 text-xs">This can take up to 30 seconds.</p>
         </div>
     )
 }

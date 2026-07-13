@@ -46,9 +46,9 @@ function ChatWidget({ roadmap }: ChatWidgetProps) {
             <button
                 type="button"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-white text-slate-950
-                   shadow-lg hover:bg-slate-200 transition-colors flex items-center
-                   justify-center z-50"
+                className="fixed bottom-6 right-6 w-14 h-14 rounded-full bg-accent text-white
+                   shadow-lg shadow-accent/20 hover:bg-accent/90 transition-colors
+                   flex items-center justify-center z-50 cursor-pointer"
                 aria-label={isOpen ? 'Close chat' : 'Open chat'}
             >
                 {isOpen ? (
@@ -62,19 +62,19 @@ function ChatWidget({ roadmap }: ChatWidgetProps) {
             {isOpen && (
                 <div
                     className="fixed bottom-24 right-6 w-[360px] max-w-[calc(100vw-3rem)] h-[480px]
-                     bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl
+                     bg-bg-surface border border-border-subtle rounded-2xl shadow-2xl
                      flex flex-col z-50"
                 >
                     {/* Header */}
-                    <div className="px-4 py-3 border-b border-slate-800">
-                        <p className="text-sm font-semibold text-white">Ask about {roadmap.topic}</p>
-                        <p className="text-xs text-slate-500">Grounded in this roadmap</p>
+                    <div className="px-4 py-3 border-b border-border-subtle">
+                        <p className="text-sm font-bold text-text-primary">Ask about {roadmap.topic}</p>
+                        <p className="text-xs text-text-muted">Grounded in this roadmap</p>
                     </div>
 
                     {/* Messages */}
                     <div className="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-3">
                         {messages.length === 0 && (
-                            <p className="text-sm text-slate-500 italic">
+                            <p className="text-sm text-text-muted italic">
                                 Ask me anything about this roadmap — resources, prerequisites, project ideas,
                                 or how to get started.
                             </p>
@@ -84,8 +84,8 @@ function ChatWidget({ roadmap }: ChatWidgetProps) {
                             <div
                                 key={i}
                                 className={`max-w-[85%] rounded-xl px-3 py-2 text-sm ${msg.role === 'user'
-                                        ? 'self-end bg-white text-slate-950'
-                                        : 'self-start bg-slate-800 text-slate-200'
+                                        ? 'self-end bg-accent text-white font-medium'
+                                        : 'self-start bg-bg-base border border-border-subtle text-text-primary'
                                     }`}
                             >
                                 {msg.content}
@@ -93,33 +93,33 @@ function ChatWidget({ roadmap }: ChatWidgetProps) {
                         ))}
 
                         {loading && (
-                            <div className="self-start bg-slate-800 text-slate-400 rounded-xl px-3 py-2 text-sm">
+                            <div className="self-start bg-bg-base border border-border-subtle text-text-muted rounded-xl px-3 py-2 text-sm">
                                 Thinking...
                             </div>
                         )}
 
-                        {error && <p className="text-xs text-red-400">{error}</p>}
+                        {error && <p className="text-xs text-rose-600">{error}</p>}
 
                         <div ref={messagesEndRef} />
                     </div>
 
                     {/* Input */}
-                    <form onSubmit={handleSubmit} className="p-3 border-t border-slate-800 flex gap-2">
+                    <form onSubmit={handleSubmit} className="p-3 border-t border-border-subtle flex gap-2">
                         <input
                             type="text"
                             name="chat-message"
                             value={input}
                             onChange={(e) => setInput(e.target.value)}
                             placeholder="Ask a question..."
-                            className="flex-1 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700
-                         text-white text-sm placeholder-slate-500 focus:outline-none
-                         focus:border-slate-500"
+                            className="flex-1 px-3 py-2 rounded-lg bg-bg-base border border-border-subtle
+                         text-text-primary text-sm placeholder-text-muted/60 focus:outline-none
+                         focus:border-accent"
                         />
                         <button
                             type="submit"
                             disabled={loading}
-                            className="px-3 py-2 rounded-lg bg-white text-slate-950 text-sm font-medium
-                         hover:bg-slate-200 transition-colors disabled:opacity-50"
+                            className="px-3 py-2 rounded-lg bg-accent text-white text-sm font-semibold
+                         hover:bg-accent/90 transition-colors disabled:opacity-50 cursor-pointer"
                         >
                             Send
                         </button>

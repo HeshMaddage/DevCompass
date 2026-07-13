@@ -44,9 +44,9 @@ function Home() {
 
 
     return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-slate-950 px-4">
-            <h1 className="text-5xl font-bold text-white text-center">DevCompass AI</h1>
-            <p className="text-slate-400 mt-3 text-center">Your AI Learning Companion</p>
+        <div className="min-h-screen flex flex-col items-center justify-center bg-bg-base px-4">
+            <h1 className="text-5xl font-bold text-text-primary text-center">DevCompass AI</h1>
+            <p className="text-text-muted mt-3 text-center">Your AI Learning Companion</p>
 
             <div className="mt-10 w-full flex justify-center">
                 <SearchBar value={query} onChange={setQuery} onSubmit={handleSubmit} />
@@ -55,7 +55,7 @@ function Home() {
             <TopicChips topics={SUGGESTED_TOPICS} onSelect={setQuery} />
 
             {error && (
-                <p className="text-red-400 text-sm mt-6 text-center max-w-md">{error}</p>
+                <p className="text-rose-600 text-sm mt-6 text-center max-w-md">{error}</p>
             )}
 
         </div>

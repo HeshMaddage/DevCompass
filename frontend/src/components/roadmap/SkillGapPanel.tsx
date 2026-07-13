@@ -13,41 +13,42 @@ function SkillGapPanel({ skillGap, overallReadiness, preparationTips }: SkillGap
                 {(skillGap || []).map((skill) => (
                     <div
                         key={skill.skill_name}
-                        className="rounded-xl border border-slate-800 bg-slate-900 p-5 flex flex-col gap-2"
+                        className="rounded-xl border border-border-subtle bg-bg-surface p-5 flex flex-col gap-3
+                                   hover:-translate-y-0.5 hover:shadow-md hover:shadow-accent/10 transition-all duration-200"
                     >
-                        <h3 className="text-white font-medium">{skill.skill_name}</h3>
-                        <p className="text-sm text-slate-400">{skill.why_it_matters}</p>
+                        <div className="flex items-center justify-between gap-4">
+                            <h3 className="text-text-primary font-semibold text-base">{skill.skill_name}</h3>
+                            <span className="text-xs px-2.5 py-0.5 rounded-full bg-accent/10 text-accent font-semibold shrink-0">
+                                {skill.preparation_time}
+                            </span>
+                        </div>
 
-                        <div className="grid sm:grid-cols-2 gap-3 mt-2">
-                            <div>
-                                <p className="text-xs font-medium text-slate-500 mb-1">Key concepts</p>
-                                <p className="text-sm text-slate-300">{skill.key_concepts}</p>
-                            </div>
-                            <div>
-                                <p className="text-xs font-medium text-slate-500 mb-1">Prep time</p>
-                                <p className="text-sm text-slate-300">{skill.preparation_time}</p>
-                            </div>
+                        <p className="text-sm text-text-muted">{skill.why_it_matters}</p>
+
+                        <div className="mt-1">
+                            <p className="text-xs font-semibold text-text-muted mb-1 uppercase tracking-wider">Key concepts</p>
+                            <p className="text-sm text-text-primary">{skill.key_concepts}</p>
                         </div>
 
                         <div className="mt-1">
-                            <p className="text-xs font-medium text-slate-500 mb-1">Recommended learning method</p>
-                            <p className="text-sm text-slate-300">{skill.recommended_learning_method}</p>
+                            <p className="text-xs font-semibold text-text-muted mb-1 uppercase tracking-wider">Recommended learning method</p>
+                            <p className="text-sm text-text-primary">{skill.recommended_learning_method}</p>
                         </div>
                     </div>
                 ))}
             </div>
 
-            <div className="rounded-xl border border-blue-900 bg-blue-950/40 p-5">
-                <p className="text-sm font-medium text-blue-300 mb-2">Overall Readiness</p>
-                <p className="text-sm text-slate-300">{overallReadiness}</p>
+            <div className="rounded-xl border border-blue-200 bg-blue-50/50 p-5">
+                <p className="text-sm font-bold text-blue-800 mb-2">Overall Readiness</p>
+                <p className="text-sm text-text-primary">{overallReadiness}</p>
             </div>
 
             <div>
-                <p className="text-sm font-medium text-slate-300 mb-2">Preparation Tips</p>
-                <ul className="flex flex-col gap-2">
+                <p className="text-sm font-bold text-text-primary mb-3">Preparation Tips</p>
+                <ul className="flex flex-col gap-2.5">
                     {(preparationTips || []).map((tip, i) => (
-                        <li key={i} className="text-sm text-slate-400 flex gap-2">
-                            <span className="text-slate-600">✓</span>
+                        <li key={i} className="text-sm text-text-muted flex gap-2">
+                            <span className="text-accent font-bold">✓</span>
                             {tip}
                         </li>
                     ))}

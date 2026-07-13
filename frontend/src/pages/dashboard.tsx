@@ -8,6 +8,7 @@ import ResourceList from '../components/roadmap/ResourceList'
 import ProjectCards from '../components/roadmap/ProjectCards'
 import SkillGapPanel from '../components/roadmap/SkillGapPanel'
 import ChatWidget from '../components/chat/ChatWidget'
+import Navbar from '../components/layout/Navbar'
 
 const TAB_NAMES = [
     'Overview',
@@ -39,13 +40,15 @@ function Dashboard() {
 
 
     return (
-        <div className="min-h-screen bg-slate-950 px-4 py-10">
-            <div className="max-w-4xl mx-auto flex flex-col gap-8">
-                {isMockFallback && (
-                    <div className="text-xs text-amber-400 bg-amber-950/40 border border-amber-900 rounded-lg px-3 py-2">
-                        Showing sample data — no live result was passed to this page.
-                    </div>
-                )}
+        <div className="min-h-screen bg-bg-base flex flex-col text-text-primary">
+            <Navbar />
+            <div className="flex-1 px-4 py-10">
+                <div className="max-w-4xl mx-auto flex flex-col gap-8">
+                    {isMockFallback && (
+                        <div className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+                            Showing sample data — no live result was passed to this page.
+                        </div>
+                    )}
 
                 <SummaryCard data={data} />
 
@@ -82,6 +85,7 @@ function Dashboard() {
                         return null
                     }}
                 </Tabs>
+            </div>
             </div>
             <ChatWidget roadmap={data} />
         </div>
