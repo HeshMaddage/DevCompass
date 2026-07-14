@@ -1,8 +1,8 @@
-import { RecommendedResource, ResourceType } from '../../types'
+import { AllResource, ResourceType } from '../../types'
 import ResourceTypeBadge from '../ui/ResourceTypeBadge'
 
 interface ResourceListProps {
-    resources: RecommendedResource[]
+    resources: AllResource[]
     filterType: ResourceType
 }
 
@@ -13,8 +13,17 @@ const EMPTY_MESSAGES: Record<ResourceType, string> = {
     paper: 'No research papers found for this topic.',
 }
 
+function formatStars(stars?: number): string | null {
+    if (!stars) return null
+    if (stars >= 1000) return `${(stars / 1000).toFixed(1)}k ★`
+    return `${stars} ★`
+}
+
 function ResourceList({ resources, filterType }: ResourceListProps) {
-    const filtered = resources.filter((r) => r.resource_type === filterType)
+    const filtered = [...resources]
+        .filter((r) => r.resource_type === filterType)
+        // Highest-scoring / most-starred first when metadata is available.
+        .sort((a, b) => (b.metadata?.score ?? 0) - (a.metadata?.score ?? 0))
 
     if (filtered.length === 0) {
         return (
@@ -36,7 +45,20 @@ function ResourceList({ resources, filterType }: ResourceListProps) {
                         <ResourceTypeBadge type={resource.resource_type} />
                     </div>
 
-                    <p className="text-sm text-slate-400">{resource.reason}</p>
+                    {resource.description && (
+                        <p className="text-sm text-slate-400 line-clamp-3">{resource.description}</p>
+                    )}
+
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-500">
+                        {resource.metadata?.language && <span>{resource.metadata.language}</span>}
+                        {formatStars(resource.metadata?.stars) && (
+                            <span>{formatStars(resource.metadata?.stars)}</span>
+                        )}
+                        {resource.metadata?.channel && <span>{resource.metadata.channel}</span>}
+                        {resource.metadata?.authors && resource.metadata.authors.length > 0 && (
+                            <span>{resource.metadata.authors.slice(0, 2).join(', ')}</span>
+                        )}
+                    </div>
 
                     <a
                         href={resource.url}

@@ -1,0 +1,12 @@
+{
+  "rewrites": [
+    {
+      "source": "/n8n-proxy",
+      "destination": "http://localhost:5680/webhook/learn-topic"
+    },
+    {
+      "source": "/api/n8n",
+      "destination": "http://localhost:5680/webhook/learn-topic"
+    }
+  ]
+}

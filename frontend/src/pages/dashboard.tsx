@@ -1,3 +1,4 @@
+import { useLocation } from 'react-router-dom'
 import mockData from '../mock/sampleResponse.json'
 import { ResourceType, RoadmapResponse } from '../types'
 import SummaryCard from '../components/roadmap/SummaryCard'
@@ -6,6 +7,7 @@ import LearningRoadmap from '../components/roadmap/LearningRoadmap'
 import ResourceList from '../components/roadmap/ResourceList'
 import ProjectCards from '../components/roadmap/ProjectCards'
 import SkillGapPanel from '../components/roadmap/SkillGapPanel'
+import ChatWidget from '../components/chat/ChatWidget'
 
 const TAB_NAMES = [
     'Overview',
@@ -24,12 +26,27 @@ const RESOURCE_TAB_TYPES: Record<string, ResourceType> = {
     'Research Papers': 'paper',
 }
 
+interface DashboardLocationState {
+    roadmap?: RoadmapResponse
+}
+
 function Dashboard() {
-    const data = mockData as RoadmapResponse
+    const location = useLocation()
+    const state = location.state as DashboardLocationState | undefined
+
+    const data: RoadmapResponse = state?.roadmap ?? (mockData as RoadmapResponse)
+    const isMockFallback = !state?.roadmap
+
 
     return (
         <div className="min-h-screen bg-slate-950 px-4 py-10">
             <div className="max-w-4xl mx-auto flex flex-col gap-8">
+                {isMockFallback && (
+                    <div className="text-xs text-amber-400 bg-amber-950/40 border border-amber-900 rounded-lg px-3 py-2">
+                        Showing sample data — no live result was passed to this page.
+                    </div>
+                )}
+
                 <SummaryCard data={data} />
 
                 <Tabs tabs={TAB_NAMES}>
@@ -51,25 +68,25 @@ function Dashboard() {
                                 />
                             )
                         }
+
                         const resourceType = RESOURCE_TAB_TYPES[activeTab]
                         if (resourceType) {
                             return (
                                 <ResourceList
-                                    resources={data.recommended_resources}
+                                    resources={data.all_resources}
                                     filterType={resourceType}
                                 />
                             )
                         }
-                        return (
-                            <div className="text-slate-400 text-sm">
-                                {activeTab} content — placeholder, real component comes in a later task.
-                            </div>
-                        )
+
+                        return null
                     }}
                 </Tabs>
             </div>
+            <ChatWidget roadmap={data} />
         </div>
     )
 }
+
 
 export default Dashboard
