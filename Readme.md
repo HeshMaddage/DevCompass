@@ -124,7 +124,7 @@ Combines every stage's output into a single JSON response — topic info, roadma
 
 ### Workflow Diagram
 
-```
+``
                 User Topic
                     │
                     ▼
@@ -191,7 +191,7 @@ Conversation history is capped to the last 8 messages per request, keeping token
 
 ## Project Structure
 
-```
+``
 DevCompass/
 ├── frontend/
 │   ├── api/
@@ -299,149 +299,78 @@ This project deliberately avoids two common mistakes:
 
 ## Screenshots
 
+
 # 📸 Screenshots
 
-## 🏠 Home Page
+<table>
+<tr>
+<td align="center">
+<img src="screenshots/home.png" width="300"/><br>
+<b>Home</b>
+</td>
 
-<p align="center">
-  <img src="screenshots/home.png" width="900"/>
-</p>
+<td align="center">
+<img src="screenshots/howitworks.png" width="300"/><br>
+<b>How It Works</b>
+</td>
 
-<p align="center">
-  <em>The landing page where users can enter an AI topic or select from suggested technologies.</em>
-</p>
+<td align="center">
+<img src="screenshots/dashboard.png" width="300"/><br>
+<b>Dashboard</b>
+</td>
+</tr>
 
----
+<tr>
+<td align="center">
+<img src="screenshots/roadmap.png" width="300"/><br>
+<b>Learning Roadmap</b>
+</td>
 
-## ⚙️ How It Works
+<td align="center">
+<img src="screenshots/official.png" width="300"/><br>
+<b>Official Documentation</b>
+</td>
 
-<p align="center">
-  <img src="screenshots/howitworks.png" width="900"/>
-</p>
+<td align="center">
+<img src="screenshots/github.png" width="300"/><br>
+<b>GitHub Repositories</b>
+</td>
+</tr>
 
-<p align="center">
-  <em>Overview of the DevCompass AI learning workflow and resource generation process.</em>
-</p>
+<tr>
+<td align="center">
+<img src="screenshots/you tube.png" width="300"/><br>
+<b>YouTube Resources</b>
+</td>
 
----
+<td align="center">
+<img src="screenshots/research papers.png" width="300"/><br>
+<b>Research Papers</b>
+</td>
 
-## 📊 Learning Dashboard
+<td align="center">
+<img src="screenshots/projects.png" width="300"/><br>
+<b>Project Generator</b>
+</td>
+</tr>
 
-<p align="center">
-  <img src="screenshots/dashboard.png" width="900"/>
-</p>
+<tr>
+<td align="center">
+<img src="screenshots/skill gap.png" width="300"/><br>
+<b>Skill Gap Analysis</b>
+</td>
 
-<p align="center">
-  <em>The personalized learning dashboard generated for the selected AI topic.</em>
-</p>
+<td align="center">
+<img src="screenshots/chat agent.png" width="300"/><br>
+<b>AI Chat Assistant</b>
+</td>
 
----
-
-## 🗺️ Learning Roadmap
-
-<p align="center">
-  <img src="screenshots/roadmap.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>A structured, stage-by-stage learning roadmap with estimated learning durations.</em>
-</p>
-
----
-
-## 📖 Official Documentation
-
-<p align="center">
-  <img src="screenshots/official.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Curated official documentation recommended for mastering the selected technology.</em>
-</p>
-
----
-
-## 💻 GitHub Repositories
-
-<p align="center">
-  <img src="screenshots/github.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Top-ranked open-source GitHub repositories selected using the repository ranking engine.</em>
-</p>
-
----
-
-## 🎥 YouTube Tutorials
-
-<p align="center">
-  <img src="screenshots/you tube.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Recommended educational YouTube videos ranked by relevance and learning value.</em>
-</p>
-
----
-
-## 📑 Research Papers
-
-<p align="center">
-  <img src="screenshots/research papers.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Relevant arXiv research papers selected and ranked for deeper academic learning.</em>
-</p>
-
----
-
-## 🚀 AI Project Generator
-
-<p align="center">
-  <img src="screenshots/projects.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Three hands-on projects (Beginner, Intermediate, and Advanced) generated for practical learning.</em>
-</p>
-
----
-
-## 📈 Skill Gap Analysis
-
-<p align="center">
-  <img src="screenshots/skill gap.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Analysis of prerequisite knowledge and preparation guidance before learning the selected topic.</em>
-</p>
-
----
-
-## 🤖 AI Chat Assistant
-
-<p align="center">
-  <img src="screenshots/chat agent.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Interactive AI assistant for asking follow-up questions related to the generated learning roadmap.</em>
-</p>
-
----
-
-## 💬 Chat Response
-
-<p align="center">
-  <img src="screenshots/chat agen response.png" width="900"/>
-</p>
-
-<p align="center">
-  <em>Example response from the AI assistant providing contextual guidance and explanations.</em>
-</p>
+<td align="center">
+<img src="screenshots/chat agen response.png" width="300"/><br>
+<b>Chat Response</b>
+</td>
+</tr>
+</table>
 ---
 
 ## License
