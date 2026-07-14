@@ -6,14 +6,14 @@ build/
 .DS_Store
 
 
-docker/n8n/database.sqlite
-docker/n8n/database.sqlite-shm
-docker/n8n/database.sqlite-wal
-docker/n8n/n8nEventLog*.log
-
 
 frontend/tsconfig.tsbuildinfo
 frontend/.vite/
 
 .vercel
 .env*
+
+docker/n8n/database.sqlite
+docker/n8n/database.sqlite-shm
+docker/n8n/database.sqlite-wal
+docker/n8n/n8nEventLog*.log
